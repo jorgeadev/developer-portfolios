@@ -18,3 +18,5 @@ minimumReleaseAgeExclude:
   - '@mui/system@9.1.0'
   - '@mui/utils@9.1.0'
   - axios@1.18.0
+  - webpack-dev-middleware@8.7.1
+  - webpack-dev-server@6.2.0
