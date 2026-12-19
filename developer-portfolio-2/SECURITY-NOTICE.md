@@ -1,53 +1,23 @@
-# ℹ️ SECURITY STATUS - developer-portfolio-2
+# Security status - developer-portfolio-2
 
-## Current Security Status
+`pnpm audit` reports **no known vulnerabilities** for this app (December 2026).
 
-This portfolio template has been assessed for security vulnerabilities. The current status is:
+## History
 
-### Vulnerabilities Fixed:
+This template used to be built with Create React App (`react-scripts`). CRA is deprecated
+and pins old build-time packages (`nth-check`, `svgo`, `webpack-dev-server`,
+`serialize-javascript`, ...), which caused a steady stream of security alerts that could not be fixed
+by updating dependencies.
 
-- ✅ **nth-check (CVE-2021-3803)**: Inefficient Regular Expression Complexity — fixed via `pnpm.overrides` pinning `nth-check@^2.1.1`
+It now builds with [Vite](https://vite.dev/):
 
-### Important Notes:
+- `pnpm dev:portfolio-2` starts the dev server on port 3002
+- `pnpm build:portfolio-2` writes the production site to `build/`
+- `index.html` lives in the app root (Vite convention), not in `public/`
+- Files containing JSX use the `.jsx` extension
 
-- ✅ **Production builds are safe** — these vulnerabilities are in development dependencies only
-- ✅ **The application builds and runs correctly** using `pnpm run build`
-- ⚠️ **react-scripts is the root cause** — it pins old transitive dependencies (nth-check, svgo, webpack-dev-server) that cannot be updated through normal dependency updates alone
-- ⚠️ **`pnpm.overrides` is required** to force the patched version of `nth-check` because react-scripts locks its sub-dependencies internally
+## Keeping it secure
 
-### Why Updating Dependencies Alone Didn't Fix It:
-
-`react-scripts@5.x` has its own internal dependency graph that locks vulnerable packages at specific versions (e.g. `nth-check@1.0.2` via `@svgr/webpack → @svgr/plugin-svgo → svgo@1.3.2 → css-select@2.x`). Simply adding `webpack-dev-server` or `postcss` at newer versions in your project's `package.json` does not affect these deeply nested transitive dependencies. The `pnpm.overrides` field in `package.json` forces all instances of the affected package to use the safe version.
-
-## Recommendations
-
-### For Production Use:
-
-1. ✅ **Safe to use in production** — `pnpm run build` creates secure production builds
-2. ✅ **nth-check vulnerability patched** via pnpm overrides
-
-### For Long-term Maintenance:
-
-1. **Consider migrating from `react-scripts` to Vite** for a modern, actively maintained build toolchain
-2. **Test thoroughly after any build toolchain migration**
-3. **Set up Dependabot** for automated dependency update PRs
-
-### Security Best Practices:
-
-- Set up automated dependency updates (Dependabot)
-- Regularly run `pnpm audit` to check for known vulnerabilities
-- Keep dependencies up to date
-- Use `pnpm run build` for production deployments
-
-## Alternative Recommendation
-
-Consider using one of the other portfolio templates in this repository that have up-to-date dependencies and no known vulnerabilities:
-
-- `developer-portfolio/`
-- `Tedydev-Portfolio/`
-- `vivekneupane-portfolio/`
-
----
-
-**This notice was last updated on:** March 2026
-**Last security audit:** March 2026
+- Dependabot opens grouped, monthly update PRs for the whole workspace
+- CI (`.github/workflows/ci.yml`) lints and builds every app on each pull request
+- Run `pnpm audit` from the repository root to check for known vulnerabilities

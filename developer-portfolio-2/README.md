@@ -153,39 +153,27 @@ git clone hhttps://github.com/<YOUR GITHUB USERNAME>/developer-portfolio.git
 cd developer-portfolio
 ```
 
-### Install packages from the root directory
+### Install packages from the repository root
 
 ```
-npm install
-```
-
-#### or
-
-```
-yarn install
+pnpm install
 ```
 
 ### Start the development server
 
 ```
-npm start
+pnpm dev:portfolio-2
 ```
 
-#### or
+The app runs on http://localhost:3002.
+
+### Build for production
 
 ```
-yarn start
+pnpm build:portfolio-2
 ```
 
-### 🔒 Security Note
-
-This template uses Material-UI v4 which is deprecated. For production builds, use:
-
-```
-yarn build
-```
-
-For best security practices and long-term maintenance, consider migrating to MUI v5. See `SECURITY-NOTICE.md` for details.
+The static site is written to `build/`. Preview it with `pnpm --filter developer-portfolio-2 preview`.
 
 <br />
 
@@ -306,7 +294,6 @@ For best security practices and long-term maintenance, consider migrating to MUI
 │   │   │   ├── ProjectPage.css
 │   │   │   └── ProjectPage.js
 │   │   └── index.js
-│   ├── reportWebVitals.js
 │   ├── theme
 │   │   ├── images.js
 │   │   └── theme.js
@@ -468,13 +455,11 @@ export const educationData = [
 
 |  Client Side Packages  |
 | :--------------------: |
-|   @material-ui/core    |
-|   @material-ui/icons   |
+|     @mui/material      |
+|  @mui/icons-material   |
 |         axios          |
 |   react-fast-marquee   |
-|      react-helmet      |
 |      react-icons       |
-|      react-reveal      |
 |    react-router-dom    |
 | react-router-hash-link |
 |      react-slick       |
