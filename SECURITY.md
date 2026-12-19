@@ -2,15 +2,17 @@
 
 This document outlines security best practices and guidelines for the developer portfolio projects in this repository.
 
-## Security Audit Results (Last Updated: September 2024)
+## Security Audit Results (Last Updated: December 2026)
 
 ### Portfolio Security Status:
 
 - ✅ **developer-portfolio/**: No vulnerabilities found
-- ✅ **Tedydev-Portfolio/**: No vulnerabilities found
-- ✅ **vivekneupane-portfolio/**: 1 low severity vulnerability fixed
-- ✅ **developer-portfolio-2/**: `nth-check` (CVE-2021-3803) patched via `pnpm.overrides`
-- ✅ **github-portfolio/**: Not audited (basic HTML/CSS portfolio)
+- ✅ **tedydev-portfolio/**: No vulnerabilities found
+- ✅ **vivekneupane-portfolio/**: No vulnerabilities found
+- ✅ **developer-portfolio-2/**: No vulnerabilities found (migrated from Create React App to Vite)
+- ✅ **github-portfolio/**: No vulnerabilities found
+
+`pnpm audit` on the whole workspace reports **0 known vulnerabilities**.
 
 ### Critical Security Issues Fixed
 
@@ -18,7 +20,7 @@ This document outlines security best practices and guidelines for the developer 
 - ✅ **Variable Reference Bugs**: Fixed undefined variable references in contact forms
 - ✅ **Information Disclosure**: Removed sensitive error logging from API endpoints
 - ✅ **Input Sanitization**: Added XSS prevention through input sanitization
-- ✅ **Dependency Override**: Fixed `nth-check` (CVE-2021-3803) in developer-portfolio-2 via `pnpm.overrides`
+- ✅ **Build Toolchain**: Replaced deprecated `react-scripts` with Vite in developer-portfolio-2, removing every transitive vulnerability
 
 ## Security Best Practices
 

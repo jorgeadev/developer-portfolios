@@ -1,0 +1,32 @@
+{
+	"name": "tedydev-portfolio",
+	"description": "Portfolio of Tedy Dev",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev -p 3004",
+		"build": "next build",
+		"start": "next start",
+		"lint": "prettier --check \"app/**/*.{js,jsx,css}\" \"utils/**/*.js\" \"*.{js,json}\""
+	},
+	"dependencies": {
+		"@emailjs/browser": "catalog:",
+		"@next/third-parties": "catalog:",
+		"@vercel/analytics": "2.0.1",
+		"animate.css": "4.1.1",
+		"lottie-react": "catalog:",
+		"next": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"react-fast-marquee": "catalog:",
+		"react-icons": "catalog:",
+		"react-toastify": "catalog:"
+	},
+	"devDependencies": {
+		"@tailwindcss/postcss": "catalog:",
+		"postcss": "catalog:",
+		"prettier": "catalog:",
+		"sass": "catalog:",
+		"tailwindcss": "catalog:"
+	}
+}

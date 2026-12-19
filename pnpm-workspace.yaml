@@ -1,20 +1,32 @@
 packages:
-  - "developer-portfolio"
-  - "developer-portfolio-2"
-  - "github-portfolio"
-  - "tedydev-portfolio"
-  - "vivekneupane-portfolio"
+    - "developer-portfolio"
+    - "developer-portfolio-2"
+    - "github-portfolio"
+    - "tedydev-portfolio"
+    - "vivekneupane-portfolio"
+
+# ── Shared versions ─────────────────────────────────────────────────────────
+# Every package used by more than one app is declared once here and referenced
+# as "catalog:" in each package.json. One bump updates every app at once, so
+# Dependabot opens one PR instead of one per directory.
+catalog:
+    "@emailjs/browser": 5.0.3
+    "@next/third-parties": 16.5.3
+    "@tailwindcss/postcss": 4.3.5
+    axios: 1.22.0
+    lottie-react: 3.1.2
+    next: 16.5.3
+    postcss: 8.5.35
+    prettier: 3.10.3
+    react: 19.3.1
+    react-dom: 19.3.1
+    react-fast-marquee: 1.6.5
+    react-google-recaptcha: 3.1.0
+    react-icons: 5.7.0
+    react-toastify: 11.2.0
+    sass: 1.109.0
+    tailwindcss: 4.3.5
+
 allowBuilds:
-  '@parcel/watcher': true
-  core-js: true
-  core-js-pure: true
-  sharp: true
-minimumReleaseAgeExclude:
-  - '@mui/core-downloads-tracker@9.1.0'
-  - '@mui/icons-material@9.1.0'
-  - '@mui/material@9.1.0'
-  - '@mui/private-theming@9.1.0'
-  - '@mui/styled-engine@9.1.0'
-  - '@mui/system@9.1.0'
-  - '@mui/utils@9.1.0'
-  - axios@1.18.0
+    "@parcel/watcher": true
+    sharp: true

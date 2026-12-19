@@ -19,12 +19,15 @@
 		"install:all": "pnpm install",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
-		"update-deps": "node scripts/update-deps.mjs",
-		"update-deps:check": "node scripts/update-deps.mjs --dry-run",
-		"update-deps:major": "node scripts/update-deps.mjs --major",
-		"update-deps:audit": "node scripts/update-deps.mjs --audit"
+		"outdated": "pnpm -r outdated",
+		"deps:update": "pnpm update -r --latest",
+		"deps:audit": "pnpm audit"
 	},
 	"devDependencies": {
-		"prettier": "3.10.1"
+		"prettier": "catalog:"
+	},
+	"packageManager": "pnpm@12.30.1",
+	"engines": {
+		"node": ">=22"
 	}
 }

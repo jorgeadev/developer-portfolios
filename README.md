@@ -37,8 +37,8 @@ A React-based portfolio template offering **8 color themes** (Green, Black/White
 
 | Property         | Details                                                    |
 | :--------------- | :--------------------------------------------------------- |
-| **Framework**    | React 19                                                   |
-| **Styling**      | Material-UI v4 + Tailwind CSS                              |
+| **Framework**    | React 19 + Vite                                            |
+| **Styling**      | Material UI (MUI) 9                                        |
 | **Key Features** | Home, About, Resume, Services, Testimonials, Blog, Contact |
 | **Themes**       | 8 themes × 2 modes (light/dark) = 16 variants              |
 | **Contact Form** | SheetDB API (Google Sheets integration)                    |
@@ -52,7 +52,7 @@ A Next.js portfolio that **automatically fetches and displays your GitHub profil
 
 | Property         | Details                                                            |
 | :--------------- | :----------------------------------------------------------------- |
-| **Framework**    | Next.js 15 + React 19                                              |
+| **Framework**    | Next.js 16 + React 19                                              |
 | **Styling**      | Tailwind CSS 4                                                     |
 | **Key Features** | GitHub profile, repositories, contributions calendar, dev.to blogs |
 | **Data Source**  | GitHub API (no manual data entry needed)                           |
@@ -60,18 +60,18 @@ A Next.js portfolio that **automatically fetches and displays your GitHub profil
 
 ---
 
-### 4. [Tedydev-Portfolio](./Tedydev-Portfolio)
+### 4. [tedydev-portfolio](./tedydev-portfolio)
 
 A Next.js portfolio with smooth animations, a marquee ticker, Lottie animations, and an integrated email contact form.
 
 | Property         | Details                                                   |
 | :--------------- | :-------------------------------------------------------- |
-| **Framework**    | Next.js 15 + React 19                                     |
+| **Framework**    | Next.js 16 + React 19                                     |
 | **Styling**      | Tailwind CSS + SASS                                       |
 | **Key Features** | Lottie animations, marquee, email contact, resume section |
 | **Email**        | EmailJS                                                   |
-| **Animations**   | Lottie, WowJS, Animate.css                                |
-| **README**       | [View →](./Tedydev-Portfolio/README.md)                   |
+| **Animations**   | Lottie, Animate.css                                       |
+| **README**       | [View →](./tedydev-portfolio/README.md)                   |
 
 ---
 
@@ -81,8 +81,8 @@ A Next.js portfolio template featuring a YouTube integration alongside the stand
 
 | Property         | Details                                                 |
 | :--------------- | :------------------------------------------------------ |
-| **Framework**    | Next.js 16 + React                                      |
-| **Styling**      | Tailwind CSS + SASS                                     |
+| **Framework**    | Next.js 16 + React 19                                   |
+| **Styling**      | Tailwind CSS 4                                          |
 | **Key Features** | Hero, About, Skills, Projects, Contact, YouTube section |
 | **Email**        | EmailJS                                                 |
 | **Special**      | YouTube video integration                               |

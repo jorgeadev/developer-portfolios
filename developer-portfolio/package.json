@@ -10,29 +10,22 @@
 		"lint": "prettier --check \"app/**/*.{js,jsx,css}\" \"utils/**/*.js\" \"*.{js,json}\""
 	},
 	"dependencies": {
-		"@emailjs/browser": "^5.0.3",
-		"@next/third-parties": "16.4.0",
-		"axios": "1.20.0",
-		"lottie-react": "3.1.1",
-		"next": "16.4.5",
-		"react": "19.3.0",
-		"react-dom": "19.3.0",
-		"react-fast-marquee": "^1.6.5",
-		"react-google-recaptcha": "^3.1.0",
-		"react-icons": "5.7.0",
-		"react-toastify": "11.2.0"
+		"@emailjs/browser": "catalog:",
+		"@next/third-parties": "catalog:",
+		"axios": "catalog:",
+		"lottie-react": "catalog:",
+		"next": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"react-fast-marquee": "catalog:",
+		"react-google-recaptcha": "catalog:",
+		"react-icons": "catalog:",
+		"react-toastify": "catalog:"
 	},
 	"devDependencies": {
-		"@tailwindcss/postcss": "4.3.3",
-		"autoprefixer": "10.7.0",
-		"postcss": "8.5.30",
-		"prettier": "3.10.1",
-		"tailwindcss": "4.3.3"
-	},
-	"pnpm": {
-		"overrides": {
-			"brace-expansion@<1.1.13": ">=1.1.13",
-			"brace-expansion@>=2.0.0 <2.0.3": ">=2.0.3"
-		}
+		"@tailwindcss/postcss": "catalog:",
+		"postcss": "catalog:",
+		"prettier": "catalog:",
+		"tailwindcss": "catalog:"
 	}
 }

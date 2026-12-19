@@ -1,36 +1,64 @@
 # Dependabot configuration
-# Keeps GitHub Actions (workflow steps) and npm packages up to date.
-# Our custom update-deps.yml workflow handles npm updates for workspaces;
-# Dependabot covers the root package.json and GitHub Actions runners.
 # https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# Goal: few, batched PRs.
+# - This is a single pnpm workspace with ONE lockfile at the root, so a single
+#   npm entry at "/" covers every app. Shared versions live in the pnpm
+#   catalog (pnpm-workspace.yaml) and are bumped once for all apps.
+# - Version updates run monthly and are grouped: at most one minor/patch PR
+#   and one major PR per month for npm, and one PR for GitHub Actions.
+# - Security fixes are grouped into a single PR as well.
+# - A cooldown skips brand-new releases (mirrors minimumReleaseAge in .npmrc),
+#   which avoids PRs for versions that get a follow-up patch days later.
 
 version: 2
 
 updates:
-  # ── GitHub Actions ─────────────────────────────────────────────────────────
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
-      timezone: "America/New_York"
-    labels:
-      - "dependencies"
-      - "github-actions"
-    commit-message:
-      prefix: "chore(ci)"
+    # ── npm (pnpm workspace) ────────────────────────────────────────────────────
+    - package-ecosystem: "npm"
+      directory: "/"
+      schedule:
+          interval: "monthly"
+          time: "09:00"
+          timezone: "America/New_York"
+      open-pull-requests-limit: 5
+      versioning-strategy: increase
+      cooldown:
+          default-days: 3
+          semver-major-days: 14
+      labels:
+          - "dependencies"
+      commit-message:
+          prefix: "chore(deps)"
+      groups:
+          npm-security:
+              applies-to: security-updates
+              patterns: ["*"]
+          npm-minor-patch:
+              applies-to: version-updates
+              patterns: ["*"]
+              update-types: ["minor", "patch"]
+          npm-major:
+              applies-to: version-updates
+              patterns: ["*"]
+              update-types: ["major"]
+      ignore:
+          # Next.js peer range is sass ^1; wait until Next supports sass 2.
+          - dependency-name: "sass"
+            update-types: ["version-update:semver-major"]
 
-  # ── Root package.json ───────────────────────────────────────────────────────
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "monthly"
-    labels:
-      - "dependencies"
-    commit-message:
-      prefix: "chore(deps)"
-    ignore:
-      # Ignore workspace sub-packages (handled by our custom update-deps.mjs)
-      - dependency-name: "*"
-        update-types: ["version-update:semver-patch"]
+    # ── GitHub Actions ──────────────────────────────────────────────────────────
+    - package-ecosystem: "github-actions"
+      directory: "/"
+      schedule:
+          interval: "monthly"
+          time: "09:00"
+          timezone: "America/New_York"
+      labels:
+          - "dependencies"
+          - "github-actions"
+      commit-message:
+          prefix: "chore(ci)"
+      groups:
+          github-actions:
+              patterns: ["*"]
