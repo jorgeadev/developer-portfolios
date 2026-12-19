@@ -161,7 +161,13 @@ Contributions are welcome! If you would like to add a new portfolio template or 
 1. Fork the repository
 2. Create a new branch for your changes
 3. Follow the existing code style and conventions
-4. Open a pull request with a clear description of your changes
+4. Open a pull request against `develop` with a clear description of your changes
+
+### Branching
+
+- `develop` is the working branch. Push to it directly or merge pull requests into it (including Dependabot's).
+- `main` only receives pull requests from `develop`, merged on GitHub once the **Lint & build** and **Source branch is develop** checks pass.
+- Both branches are protected from deletion and force pushes.
 
 ---
 

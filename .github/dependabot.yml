@@ -8,6 +8,7 @@
 # - Version updates run monthly and are grouped: at most one minor/patch PR
 #   and one major PR per month for npm, and one PR for GitHub Actions.
 # - Security fixes are grouped into a single PR as well.
+# - PRs target `develop`; changes reach `main` through a develop -> main PR.
 # - A cooldown skips brand-new releases (mirrors minimumReleaseAge in .npmrc),
 #   which avoids PRs for versions that get a follow-up patch days later.
 
@@ -17,6 +18,7 @@ updates:
     # ── npm (pnpm workspace) ────────────────────────────────────────────────────
     - package-ecosystem: "npm"
       directory: "/"
+      target-branch: "develop"
       schedule:
           interval: "monthly"
           time: "09:00"
@@ -50,6 +52,7 @@ updates:
     # ── GitHub Actions ──────────────────────────────────────────────────────────
     - package-ecosystem: "github-actions"
       directory: "/"
+      target-branch: "develop"
       schedule:
           interval: "monthly"
           time: "09:00"

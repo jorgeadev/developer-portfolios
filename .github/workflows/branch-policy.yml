@@ -1,0 +1,27 @@
+name: Branch policy
+
+# main only accepts pull requests from develop.
+# This job is a required status check in the "main" ruleset.
+on:
+    pull_request:
+        branches: [main]
+
+permissions: {}
+
+jobs:
+    source-branch:
+        name: Source branch is develop
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check source branch
+              env:
+                  HEAD_REF: ${{ github.head_ref }}
+                  HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+                  BASE_REPO: ${{ github.repository }}
+              run: |
+                  if [ "$HEAD_REF" = "develop" ] && [ "$HEAD_REPO" = "$BASE_REPO" ]; then
+                    echo "OK: pull request comes from develop"
+                  else
+                    echo "::error::Pull requests into main must come from develop (got '$HEAD_REPO:$HEAD_REF')."
+                    exit 1
+                  fi
