@@ -40,3 +40,5 @@ jobs:
               run: pnpm build:all
               env:
                   NEXT_TELEMETRY_DISABLED: 1
+                  # github-portfolio calls the GitHub API at build time; authenticate to avoid rate limits.
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
