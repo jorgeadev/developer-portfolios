@@ -13,7 +13,7 @@ catalog:
     "@emailjs/browser": 5.0.3
     "@next/third-parties": 16.5.3
     "@tailwindcss/postcss": 4.3.5
-    axios: 1.22.0
+    axios: 1.23.0
     lottie-react: 3.1.2
     next: 16.5.3
     postcss: 8.5.35
